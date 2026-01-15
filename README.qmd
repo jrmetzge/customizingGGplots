@@ -1,10 +1,7 @@
 ---
 title: "Activity 4: Data visualization 2: Customizing plots"
-subtitle: Jan. 14th, 2026, Calvin Munson
-format: markdown_github
-
-execute:
-  warning: false
+subtitle: "Jan. 14th, 2026, Jake and Selena"
+format: pdf
 ---
 
 # Overview
@@ -13,11 +10,11 @@ Welcome! Today's activity is all about the basics of customizing plots. We will 
 
 You will submit two outputs for this activity:
 
-1. A **PDF** of a rendered Quarto document with all of your R code (see below). Please include all of the code that appears in this document, in addition to adding your own code in the "Q#" sections.
+1.  A **PDF** of a rendered Quarto document with all of your R code (see below). Please include all of the code that appears in this document, in addition to adding your own code in the "Q#" sections.
 
 *If you have trouble submitting as a PDF, please ask Calvin or Malin for help. If we still can't solve it, you can submit the .qmd file instead.*
 
-2. A plot and research question from the final section
+2.  A plot and research question from the final section
 
 A note about submitting code:
 
@@ -40,7 +37,7 @@ First, let's load our packages. You should already have the `here` and `ggplot2`
 library(ggplot2)
 library(here)
 library(palmerpenguins)
-
+library(dplyr)
 
 ```
 
@@ -71,7 +68,11 @@ ggplot(data = penguins, aes(x = bill_length_mm, y = bill_depth_mm)) +
 
 ### Q1.1: Do you see a relationship?
 
-Does it look like there is a relationship between these variables? Describe the relationship.
+#### No
+
+### Does it look like there is a relationship between these variables? Describe the relationship.
+
+#### Maybe there are three clusters (bottom right, upper left and right) but it doesn't really look like there is any clear relationship.
 
 ------------------------------------------------------------------------
 
@@ -85,8 +86,13 @@ To address the second part of our question:
 
 2.  Interpret the graph by describing the relationship you see and if this new visualization changes your answer to Q1.1.
 
-```{r}
+<!-- -->
 
+A)  It sure does! There is a pretty clear relationship within individual species.
+
+```{r}
+ggplot(data = penguins, aes(x = bill_length_mm, y = bill_depth_mm, colour = species)) +
+  geom_point()
 ```
 
 The take-home message here is to be thorough with how you look at your data! If you ignore certain variables, you might miss important patterns (this is also crucial when deciding what statistical models we should run on our data, but more on that in a few weeks!).
@@ -108,7 +114,7 @@ Using your new color skills, modify the `scale_color_*` code below to include a 
 ```{r}
 ggplot(data = penguins, aes(x = bill_length_mm, y = bill_depth_mm)) +
   geom_point(aes(color = species)) +
-  scale_color_brewer(palette = "Dark2")
+  scale_color_brewer(palette = "Set2")
 ```
 
 Let's make the shape of the points vary by species to even more clearly separate the points by species:
@@ -119,7 +125,7 @@ Let's make the shape of the points vary by species to even more clearly separate
 ggplot(data = penguins, aes(x = bill_length_mm, y = bill_depth_mm)) +
   geom_point(aes(color = species,
                  shape = species)) +
-  scale_color_brewer(palette = "Dark2")
+  scale_color_brewer(palette = "Set2")
 ```
 
 If we want to manually change the shapes that ggplot supplies, we use `scale_shape_manual()`:
@@ -128,7 +134,7 @@ If we want to manually change the shapes that ggplot supplies, we use `scale_sha
 ggplot(data = penguins, aes(x = bill_length_mm, y = bill_depth_mm)) +
   geom_point(aes(color = species,
                  shape = species)) +
-  scale_color_brewer(palette = "Dark2") +
+  scale_color_brewer(palette = "Set2") +
   scale_shape_manual(values = c(8, 11, 14))
 ```
 
@@ -138,7 +144,7 @@ I personally like using shapes that have a black outline and are filled with the
 ggplot(data = penguins, aes(x = bill_length_mm, y = bill_depth_mm)) +
   geom_point(aes(color = species,
                  shape = species)) +
-  scale_color_brewer(palette = "Dark2") +
+  scale_color_brewer(palette = "Set2") +
   scale_shape_manual(values = c(21, 22, 24))
 ```
 
@@ -150,7 +156,7 @@ To make this switch, we are going to change the `color = species` aesthetic to `
 ggplot(data = penguins, aes(x = bill_length_mm, y = bill_depth_mm)) +
   geom_point(aes(fill = species,
                  shape = species)) +
-  scale_fill_brewer(palette = "Dark2") +
+  scale_fill_brewer(palette = "Set2") +
   scale_shape_manual(values = c(21, 22, 24))
 ```
 
@@ -161,7 +167,7 @@ ggplot(data = penguins, aes(x = bill_length_mm, y = bill_depth_mm)) +
   geom_point(aes(fill = species,
                  shape = species),
              size = 2.5) +
-  scale_fill_brewer(palette = "Dark2") +
+  scale_fill_brewer(palette = "Set2") +
   scale_shape_manual(values = c(21, 22, 24))
 ```
 
@@ -173,7 +179,7 @@ ggplot(data = penguins, aes(x = bill_length_mm, y = bill_depth_mm)) +
                  shape = species),
              size = 2.5) +
   geom_smooth(method = "lm") +
-  scale_fill_brewer(palette = "Dark2") +
+  scale_fill_brewer(palette = "Set2") +
   scale_shape_manual(values = c(21, 22, 24))
 ```
 
@@ -186,7 +192,7 @@ ggplot(data = penguins, aes(x = bill_length_mm, y = bill_depth_mm)) +
              size = 2.5) +
   geom_smooth(method = "lm",
               aes(color = species)) +
-  scale_fill_brewer(palette = "Dark2") +
+  scale_fill_brewer(palette = "Set2") +
   scale_shape_manual(values = c(21, 22, 24))
 ```
 
@@ -199,8 +205,8 @@ ggplot(data = penguins, aes(x = bill_length_mm, y = bill_depth_mm)) +
              size = 2.5) +
   geom_smooth(method = "lm",
               aes(color = species)) +
-  scale_fill_brewer(palette = "Dark2") +
-  scale_color_brewer(palette = "Dark2") +
+  scale_fill_brewer(palette = "Set2") +
+  scale_color_brewer(palette = "Set2") +
   scale_shape_manual(values = c(21, 22, 24))
 ```
 
@@ -220,10 +226,10 @@ ggplot(data = penguins, aes(x = bill_length_mm, y = bill_depth_mm)) +
              size = 2.5) +
   geom_smooth(method = "lm",
               aes(color = species)) +
-  scale_fill_brewer(palette = "Dark2") +
-  scale_color_brewer(palette = "Dark2") +
+  scale_fill_brewer(palette = "Set2") +
+  scale_color_brewer(palette = "Set2") +
   scale_shape_manual(values = c(21, 22, 24)) +
-  scale_y_continuous(limits = c(0, 30))
+  scale_y_continuous(limits = c(0,30))
 ```
 
 ### Q1.4: How to use the existing maximum for limits
@@ -232,6 +238,17 @@ Let's say we want our limits to include 0, so we manually specify 0 as the minim
 
 ```{r}
 ?scale_y_continuous()
+
+ggplot(data = penguins, aes(x = bill_length_mm, y = bill_depth_mm)) +
+  geom_point(aes(fill = species,
+                 shape = species),
+             size = 2.5) +
+  geom_smooth(method = "lm",
+              aes(color = species)) +
+  scale_fill_brewer(palette = "Set2") +
+  scale_color_brewer(palette = "Set2") +
+  scale_shape_manual(values = c(21, 22, 24)) +
+  scale_y_continuous(limits = c(0,NA))
 ```
 
 ------------------------------------------------------------------------
@@ -247,8 +264,8 @@ ggplot(data = penguins, aes(x = bill_length_mm, y = bill_depth_mm)) +
              size = 2.5) +
   geom_smooth(method = "lm",
               aes(color = species)) +
-  scale_fill_brewer(palette = "Dark2") +
-  scale_color_brewer(palette = "Dark2") +
+  scale_fill_brewer(palette = "Set2") +
+  scale_color_brewer(palette = "Set2") +
   scale_shape_manual(values = c(21, 22, 24)) +
   scale_y_log10()
 
@@ -268,11 +285,12 @@ ggplot(data = penguins, aes(x = bill_length_mm, y = bill_depth_mm)) +
              size = 2.5) +
   geom_smooth(method = "lm",
               aes(color = species)) +
-  scale_fill_brewer(palette = "Dark2") +
-  scale_color_brewer(palette = "Dark2") +
+  scale_fill_brewer(palette = "Set2") +
+  scale_color_brewer(palette = "Set2") +
   scale_shape_manual(values = c(21, 22, 24)) +
   labs(x = "Bill length (mm)",
-       y = "Bill depth (mm)")
+       y = "Bill depth (mm)", 
+       fill = "Species", colour = "Species", shape = "Species")
 
 ```
 
@@ -299,8 +317,8 @@ ggplot(data = penguins, aes(x = bill_length_mm, y = bill_depth_mm)) +
              size = 2.5) +
   geom_smooth(method = "lm",
               aes(color = species)) +
-  scale_fill_brewer(palette = "Dark2") +
-  scale_color_brewer(palette = "Dark2") +
+  scale_fill_brewer(palette = "Set2") +
+  scale_color_brewer(palette = "Set2") +
   scale_shape_manual(values = c(21, 22, 24)) +
   labs(x = "Bill length (mm)",
        y = "Bill depth (mm)", 
@@ -326,7 +344,9 @@ Depending on what the element is, you use a different `element_*()` function:
 
 Go to the `element_text()` help page: under "Usage" you will see what arguments each element function can modify, and if you scroll down to "Arguments," you can read more about the specifics of each element you can modify.
 
-What are the four options for the "face" of the text?
+#### What are the four options for the "face" of the text? 
+
+#### A) "plain", "italic", "bold", "bold.italic"
 
 ------------------------------------------------------------------------
 
@@ -339,23 +359,23 @@ ggplot(data = penguins, aes(x = bill_length_mm, y = bill_depth_mm)) +
              size = 2.5) +
   geom_smooth(method = "lm",
               aes(color = species)) +
-  scale_fill_brewer(palette = "Dark2") +
-  scale_color_brewer(palette = "Dark2") +
+  scale_fill_brewer(palette = "Set2") +
+  scale_color_brewer(palette = "Set2") +
   scale_shape_manual(values = c(21, 22, 24)) +
   labs(x = "Bill length (mm)",
        y = "Bill depth (mm)", 
        fill = "Species",
        color = "Species",
        shape = "Species") +
-  theme(axis.title.x = element_text(color = "red",
-                                    size = 16)) +
-  theme_classic()
+   theme_classic()
 
 ```
 
 That looks quite nice! The weird gray default background is gone, and there's now a traditional x and y axis with no axis panel grids.
 
-Note that the large, red x-axis title has been overridden by the new theme we put in. What happens when you switch the order and put `theme_classic()` before `theme(...)`? (don't forget to remove/add `+`'s where applicable...).
+Note that the large, red x-axis title has been overridden by the new theme we put in. What happens when you switch the order and put `theme_classic()` before `theme(...)`? (don't forget to remove/add `+`'s where applicable...). 
+
+A) The big red xaxis title remains
 
 Try out some of the other built-in themes and see what you like!
 
@@ -375,8 +395,8 @@ ggplot(data = penguins, aes(x = bill_length_mm, y = bill_depth_mm)) +
   geom_smooth(aes(color = species),
               method = "lm") +
   # Customize the fill and color of the geoms
-  scale_fill_brewer(palette = "Dark2") +
-  scale_color_brewer(palette = "Dark2") +
+  scale_fill_brewer(palette = "Set2") +
+  scale_color_brewer(palette = "Set2") +
   # Manually select the shape of the points
   scale_shape_manual(values = c(21, 22, 24)) +
   # Make nicer axis and legend titles based on the aes() specified above
@@ -426,8 +446,8 @@ ggplot(data = penguins, aes(x = species, y = body_mass_g)) +
              alpha = 0.75
              ) +
   # Customize the fill and color of the geoms
-  scale_fill_brewer(palette = "Dark2") +
-  scale_color_brewer(palette = "Dark2") +
+  scale_fill_brewer(palette = "Set2") +
+  scale_color_brewer(palette = "Set2") +
   # Manually select the shape of the points
   scale_shape_manual(values = c(21, 22, 24)) +
   # Make nicer axis and legend titles based on the aes() specified above
@@ -455,13 +475,13 @@ ggplot(data = penguins, aes(x = species, y = body_mass_g)) +
 
 # 2) Make your abalone figure ready for prime time!
 
-![Black abalone](blackabalone.jpg)
-
-Next, it's time to practice what you've learned! 
+Next, it's time to practice what you've learned!
 
 Please take a look at the feedback you got on the abalone figure (go back to the [Google slides](https://docs.google.com/presentation/d/1wAGmbArAW2YKmufrBbzCQ3BcDdwDknzgoRHYEmFXJko/edit?usp=sharing), which now have the comments pasted in the speaker notes). Decide which aspects of the feedback you find useful, combined with your own thoughts on how to make the figure more effective as an explanatory graph.
 
 ### Q2.1: Pick an audience for your explanatory graph.
+
+#### A) 
 
 This could be everything from another scientist to a policymaker, a community member, your grandmother, or anyone else. Please write a short explanation of who this person or group of people is.
 
@@ -471,23 +491,79 @@ This could be everything from another scientist to a policymaker, a community me
 
 This should be as simple as copy and pasting the code you used on Monday (though remember to read in the data!). You'll need to create a new code block below here (remember how to do that?).
 
+```{r}
+abalone <- read.csv("abalone_landings.csv") %>%
+  mutate(Abalone_Species = if_else(Abalone_Species == "While", "White", Abalone_Species))
+```
+
+```{r}
+ggplot(data = abalone, aes(x = Year, y = Abalone_Landings_lbs, color = Abalone_Species)) +
+  geom_smooth() +
+  facet_wrap(Abalone_Species ~ ., scales = "free_y") +
+  scale_color_manual(values = c(
+    "Red" = "firebrick",
+    "Green" = "darkgreen",
+    "Pink" = "deeppink", 
+    "Black" = "black", 
+    "White" = "grey"
+  )) +
+  scale_y_continuous(limits = c(0,NA)) +
+  theme_classic()
+
+```
+```{r}
+ggsave("abalone_landings_by_species.png",
+       width = 8,
+       height = 6,
+       units = "in",
+       dpi = 300)
+```
+
+
 ------------------------------------------------------------------------
 
 ### Q2.3: Describe how you would like to modify the figure to make it more effective as an explanatory graph for the audience you chose in Q2.1.
 
-The past two activities have provided a brief sampling of the possibilities of customizing graphs using ggplot. You are welcome to explore other possibilities, too, either on your own or by talking with the teaching team.
+#### A) Like to change y axis labels into siingle digit number and text (e.g., 5 million to 0 for each). Y axis label cleanup and legend cleaup to remove "_". Change x into beginning of timeseries year and end year.
 
+The past two activities have provided a brief sampling of the possibilities of customizing graphs using ggplot. You are welcome to explore other possibilities, too, either on your own or by talking with the teaching team.
 
 ------------------------------------------------------------------------
 
 ### Q2.4 Make the explanatory graph!
 
+```{r}
+ggplot(data = abalone, aes(x = Year, y = Abalone_Landings_lbs, color = Abalone_Species)) +
+  geom_smooth() +
+  facet_wrap(Abalone_Species ~ ., scales = "free_y") +
+  scale_color_manual(values = c(
+    "Red" = "firebrick",
+    "Green" = "darkgreen",
+    "Pink" = "deeppink", 
+    "Black" = "black", 
+    "White" = "grey"
+  )) +
+  scale_y_continuous(limits = c(0,NA)) +
+  theme_classic() + 
+  labs(
+    y = "Abalone Landings (lb)", 
+    colour = "Abalone Species"
+  )
+```
+```{r}
+ggsave("abalone_landings_by_species.png",
+       width = 8,
+       height = 6,
+       units = "in",
+       dpi = 300)
+```
 Use what you have learned and make a Really Nice Graph for your audience! Go wild with making it pretty.
-
 
 ### Q2.5: Explain your graph
 
 Write a couple sentences explaining the message you hope your audience will take away from seeing your graph.
+
+#### A) All abalone species declined, only red abalone and a harvest above 0 at the end of the timeseries.
 
 # Wrap up and submit
 
